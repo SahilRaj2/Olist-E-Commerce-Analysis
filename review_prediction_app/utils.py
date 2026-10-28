@@ -3,7 +3,8 @@ import pandas as pd
 import streamlit as st
 import plotly.express as px
 
-DATA_DIR = Path("data")
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
 
 FILES = {
     "orders": ["cleaned_orders.csv", "orders.csv"],
