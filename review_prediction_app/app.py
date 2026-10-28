@@ -3,8 +3,33 @@ import plotly.express as px
 from utils import read_all, monthly_revenue, revenue_by_state, revenue_by_category, need_data, to_num
 
 st.set_page_config(page_title="Project Overview", page_icon="📊", layout="wide")
+
+from auth_utils import require_login
+require_login()
 st.title("Olist E-Commerce Analysis")
 st.caption("Executive overview | Brazilian marketplace, 2016–2018")
+
+# Project summary: explain the purpose before showing the dashboard metrics.
+st.subheader("Project Summary")
+st.markdown("""
+This project analyzes the **Brazilian Olist e-commerce marketplace** using historical data on orders, customers, products, sellers, payments, delivery, and customer reviews. The goal is to understand marketplace performance, identify patterns in sales and customer behavior, and highlight areas where the business may improve its operations and customer experience.
+""")
+
+summary_cols = st.columns(3)
+with summary_cols[0]:
+    st.markdown("**Business Objective**")
+    st.write("Measure sales and order performance, understand customer and product trends, and assess delivery and review outcomes.")
+with summary_cols[1]:
+    st.markdown("**Analysis Coverage**")
+    st.write("Sales & Orders · Customer Analysis · Products & Sellers · Delivery & Reviews · Review Score Prediction")
+with summary_cols[2]:
+    st.markdown("**Expected Outcome**")
+    st.write("Turn raw marketplace data into clear KPIs and insights that can support better business decisions.")
+
+with st.expander("How to explore this project"):
+    st.write("Use the pages in the sidebar to explore each analysis area. The overview below provides a high-level snapshot; the other pages contain more detailed breakdowns and the review-score prediction tool.")
+
+st.divider()
 d,c=read_all()
 o,it,r,cu=d["orders"],d["items"],d["reviews"],d["customers"]
 if all(d[k] is None for k in d):

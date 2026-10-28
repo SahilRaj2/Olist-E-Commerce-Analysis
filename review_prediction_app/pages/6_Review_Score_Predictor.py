@@ -3,16 +3,21 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-# Load saved files
-model = joblib.load("logistic_model_smote.pkl")
-scaler = joblib.load("scaler.pkl")
-selector = joblib.load("feature_selector.pkl")
-
 st.set_page_config(
     page_title="Review Score Predictor",
     page_icon="⭐",
     layout="centered"
 )
+
+from auth_utils import require_login
+require_login()
+
+# Load saved files only after authentication
+from pathlib import Path
+MODEL_DIR = Path(__file__).resolve().parent.parent
+model = joblib.load(MODEL_DIR / "logistic_model_smote.pkl")
+scaler = joblib.load(MODEL_DIR / "scaler.pkl")
+selector = joblib.load(MODEL_DIR / "feature_selector.pkl")
 
 st.title("⭐ Customer Review Score Predictor")
 st.write(

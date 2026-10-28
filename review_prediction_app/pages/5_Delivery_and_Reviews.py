@@ -3,6 +3,9 @@ import plotly.express as px
 from utils import read_all, to_num
 
 st.set_page_config(page_title="Delivery & Reviews",page_icon="🚚",layout="wide")
+
+from auth_utils import require_login
+require_login()
 st.title("Delivery & Reviews")
 st.caption("Delivery timeliness and customer satisfaction")
 d,c=read_all(); o,r=d["orders"],d["reviews"]

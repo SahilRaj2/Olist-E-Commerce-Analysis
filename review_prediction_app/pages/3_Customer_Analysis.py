@@ -3,6 +3,9 @@ import plotly.express as px
 from utils import read_all
 
 st.set_page_config(page_title="Customer Analysis",page_icon="👥",layout="wide")
+
+from auth_utils import require_login
+require_login()
 st.title("Customer Analysis")
 st.caption("Customer reach, location, and repeat-purchase patterns")
 d,c=read_all(); cu,o=d["customers"],d["orders"]

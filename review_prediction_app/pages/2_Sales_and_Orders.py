@@ -3,6 +3,9 @@ import plotly.express as px
 from utils import read_all, monthly_revenue, to_num
 
 st.set_page_config(page_title="Sales & Orders", page_icon="💰", layout="wide")
+
+from auth_utils import require_login
+require_login()
 st.title("Sales & Orders")
 st.caption("Revenue trends, order status, and payment methods")
 d,c=read_all(); o,it,p=d["orders"],d["items"],d["payments"]

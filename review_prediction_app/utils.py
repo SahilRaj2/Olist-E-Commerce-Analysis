@@ -9,7 +9,11 @@ FILES = {
     "orders": ["cleaned_orders.csv", "orders.csv"],
     "customers": ["cleaned_customers.csv", "customers.csv"],
     "items": ["cleaned_order_items.csv", "order_items.csv"],
-    "payments": ["cleaned_order_payments.csv", "order_payments.csv"],
+    "payments": [
+    "cleaned_order_payment.csv",
+    "cleaned_order_payments.csv",
+    "order_payments.csv"
+],
     "reviews": ["cleaned_order_reviews.csv", "order_reviews.csv"],
     "products": ["cleaned_products.csv", "products.csv"],
     "sellers": ["cleaned_sellers.csv", "sellers.csv"],

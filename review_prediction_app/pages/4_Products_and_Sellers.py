@@ -4,6 +4,9 @@ import pandas as pd
 from utils import read_all, revenue_by_category, to_num
 
 st.set_page_config(page_title="Products & Sellers",page_icon="📦",layout="wide")
+
+from auth_utils import require_login
+require_login()
 st.title("Products & Sellers")
 st.caption("Best-selling categories, products, and sellers")
 d,c=read_all(); it,pr=d["items"],d["products"]
